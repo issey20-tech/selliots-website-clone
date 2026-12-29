@@ -1,0 +1,33 @@
+/* Styles the original site injects at runtime (hero slider, feature cards, install prompt). */
+@keyframes slideInRight { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bannerZoom { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: scale(1); } }
+@keyframes heroProgress { from { width: 0%; } to { width: 100%; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.slide-text { animation: slideInRight 0.6s cubic-bezier(0.16,1,0.3,1) both; }
+.slide-left .slide-text { animation-name: slideInLeft; }
+.fade-up-1 { animation: fadeUp 0.5s 0.1s cubic-bezier(0.16,1,0.3,1) both; }
+.fade-up-2 { animation: fadeUp 0.5s 0.2s cubic-bezier(0.16,1,0.3,1) both; }
+.fade-up-3 { animation: fadeUp 0.5s 0.3s cubic-bezier(0.16,1,0.3,1) both; }
+.fade-up-4 { animation: fadeUp 0.5s 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.banner-enter { animation: bannerZoom 0.8s cubic-bezier(0.16,1,0.3,1) both; }
+.hero-dot { transition: all 0.3s ease; }
+.hero-dot-active { width: 24px; border-radius: 6px; }
+.hero-progress { animation: heroProgress 6s linear; }
+@keyframes featureFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.feature-card { transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); }
+.feature-card:hover { transform: translateY(-8px); }
+.feature-card:hover .feature-icon { animation: featureFloat 2s ease-in-out infinite; }
+.feature-card:hover .feature-glow { opacity: 1; }
+.feature-card:hover .feature-arrow { opacity: 1; transform: translateX(0); }
+.feature-glow { opacity: 0; transition: opacity 0.4s ease; }
+.feature-arrow { opacity: 0; transform: translateX(-8px); transition: all 0.3s ease; }
+.why-card { transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); }
+.why-card:hover { transform: translateY(-6px); }
+.why-card:hover .why-line { width: 60px; }
+.why-line { width: 32px; height: 3px; border-radius: 2px; transition: width 0.4s ease; }
+/* Toasts (auth pages) */
+.toast-wrap { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; }
+.toast { animation: slideUp 0.3s ease-out; max-width: 356px; padding: 14px 16px; border-radius: 8px; font-size: 13px; line-height: 1.4; background: #fff; color: #171717; border: 1px solid #ededed; box-shadow: 0 4px 12px rgba(0,0,0,.1); transition: opacity .3s; }
+.dark .toast { background: #171717; color: #fafafa; border-color: #333; }
